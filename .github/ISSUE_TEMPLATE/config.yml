@@ -4,5 +4,5 @@ contact_links:
     url: https://github.com/Izote-OS/izote-web/security/advisories/new
     about: Por favor reporta fallas de seguridad de forma privada y nunca en un issue público.
   - name: Organización Izote OS
-    url: https://github.com/izote-os
+    url: https://github.com/Izote-OS
     about: Explora el resto de repositorios oficiales del ecosistema Izote OS.

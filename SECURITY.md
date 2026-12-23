@@ -48,5 +48,5 @@ Este repositorio implementa controles preventivos por diseño:
 
 Cuando se publiquen las imágenes ISO oficiales de Izote OS:
 
-- Toda descarga oficial se enlazará únicamente bajo HTTPS en dominios verificados del proyecto (`izoteos.org` o releases firmados en `github.com/izote-os`).
+- Toda descarga oficial se enlazará únicamente bajo HTTPS en dominios verificados del proyecto (`izoteos.org` o releases firmados en `github.com/Izote-OS`).
 - Se publicarán sumas de verificación **SHA-256** (y firmas criptográficas en lanzamientos estables) para validar la integridad antes de escribir el medio USB.

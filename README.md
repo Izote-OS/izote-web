@@ -97,10 +97,10 @@ Cloudflare Pages aplica automáticamente las reglas definidas en [`_headers`](./
 
 | Repositorio | Descripción |
 | --- | --- |
-| [`izote-iso`](https://github.com/izote-os/izote-iso) | Scripts reproducibles de `live-build` y pipelines CI/CD para construir la imagen ISO. |
-| [`izote-desktop`](https://github.com/izote-os/izote-desktop) | Metapaquete `.deb` con ajustes de GNOME, identidad visual e *Izote Welcome*. |
-| [`izote-web`](https://github.com/izote-os/izote-web) | Sitio web oficial desplegado en Cloudflare Pages (`izoteos.org`). |
-| [`izote-ops`](https://github.com/izote-os/izote-ops) | Automatización diaria de boletines de seguridad Ubuntu (USN) y changelogs. |
+| [`izote-iso`](https://github.com/Izote-OS/izote-iso) | Scripts reproducibles de `live-build` y pipelines CI/CD para construir la imagen ISO. |
+| [`izote-desktop`](https://github.com/Izote-OS/izote-desktop) | Metapaquete `.deb` con ajustes de GNOME, identidad visual e *Izote Welcome*. |
+| [`izote-web`](https://github.com/Izote-OS/izote-web) | Sitio web oficial desplegado en Cloudflare Pages (`izoteos.org`). |
+| [`izote-ops`](https://github.com/Izote-OS/izote-ops) | Automatización diaria de boletines de seguridad Ubuntu (USN) y changelogs. |
 
 ## Contribuir
 

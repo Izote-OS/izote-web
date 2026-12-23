@@ -211,17 +211,21 @@
     const shaBtn = document.getElementById('shaBtn');
 
     let lastFocused = null;
+    const focusableSelector =
+      'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
     const openModal = () => {
       if (!modal) return;
       lastFocused = document.activeElement;
       modal.classList.remove('is-hidden');
+      document.body.classList.add('modal-open');
       if (closeBtn) closeBtn.focus();
     };
 
     const closeModal = () => {
       if (!modal || modal.classList.contains('is-hidden')) return;
       modal.classList.add('is-hidden');
+      document.body.classList.remove('modal-open');
       if (lastFocused instanceof HTMLElement) {
         lastFocused.focus();
       }
@@ -243,8 +247,29 @@
       });
 
       document.addEventListener('keydown', (event) => {
+        if (modal.classList.contains('is-hidden')) return;
+
         if (event.key === 'Escape') {
           closeModal();
+          return;
+        }
+
+        if (event.key === 'Tab') {
+          const focusable = Array.from(modal.querySelectorAll(focusableSelector));
+          if (focusable.length === 0) {
+            event.preventDefault();
+            return;
+          }
+          const first = focusable[0];
+          const last = focusable[focusable.length - 1];
+
+          if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+          } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+          }
         }
       });
     }

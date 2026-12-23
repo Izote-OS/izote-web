@@ -1,8 +1,7 @@
 # Propietarios responsables de revisar cambios críticos.
-# Reemplaza @Izote-OS/maintainers por tu usuario de GitHub o equipo real de la organización.
-* @Izote-OS/maintainers
-/.github/ @Izote-OS/maintainers
-/_headers @Izote-OS/maintainers
-/.well-known/ @Izote-OS/maintainers
-/SECURITY.md @Izote-OS/maintainers
-/scripts/ @Izote-OS/maintainers
+* @rnava1986
+/.github/ @rnava1986
+/_headers @rnava1986
+/.well-known/ @rnava1986
+/SECURITY.md @rnava1986
+/scripts/ @rnava1986
