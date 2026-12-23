@@ -1,0 +1,6 @@
+Contact: https://github.com/izote-os/izote-web/security/advisories/new
+Contact: mailto:security@izoteos.org
+Expires: 2027-12-22T23:59:59.000Z
+Preferred-Languages: es, en
+Canonical: https://izoteos.org/.well-known/security.txt
+Policy: https://github.com/izote-os/izote-web/blob/main/SECURITY.md

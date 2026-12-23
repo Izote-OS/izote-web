@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Reportar vulnerabilidad de seguridad (Privado)
+    url: https://github.com/Izote-OS/izote-web/security/advisories/new
+    about: Por favor reporta fallas de seguridad de forma privada y nunca en un issue público.
+  - name: Organización Izote OS
+    url: https://github.com/izote-os
+    about: Explora el resto de repositorios oficiales del ecosistema Izote OS.

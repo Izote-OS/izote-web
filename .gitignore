@@ -1,0 +1,32 @@
+# Sistemas operativos
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+Desktop.ini
+
+# Editores e IDEs
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs y temporales
+*.log
+*.tmp
+tmp/
+
+# Variables de entorno y secretos (nunca subir al repositorio)
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Dependencias o builds locales accidentales
+node_modules/
+dist/
+.wrangler/

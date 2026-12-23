@@ -1,0 +1,19 @@
+name: Propuesta de mejora
+description: Sugiere una nueva sección, contenido o mejora de diseño/accesibilidad para izoteos.org.
+title: "[Mejora]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Resumen de la propuesta
+      placeholder: Describe la mejora y cómo beneficia a las personas que visitan izoteos.org.
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Detalles adicionales o referencias
+      placeholder: Maquetas, enlaces o contexto adicional.
+    validations:
+      required: false

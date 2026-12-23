@@ -1,0 +1,33 @@
+name: Reporte de error
+description: Reporta un fallo visual, funcional o de accesibilidad en izoteos.org.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: >
+        Gracias por ayudar a mejorar **izoteos.org**. Si encontraste una vulnerabilidad de seguridad,
+        no uses este formulario: repórtala de forma privada en la pestaña **Security**.
+  - type: textarea
+    id: description
+    attributes:
+      label: Descripción del problema
+      placeholder: Explica qué ocurre y qué esperabas ver.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Pasos para reproducir
+      placeholder: |
+        1. Abrir https://izoteos.org
+        2. Hacer clic en...
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Navegador y sistema operativo
+      placeholder: "Ej. Firefox 135 en Ubuntu 26.04 / Safari en macOS"
+    validations:
+      required: true
