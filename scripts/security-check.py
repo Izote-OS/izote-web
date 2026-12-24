@@ -137,7 +137,7 @@ def check_js_files(errors: list[str]) -> None:
 def check_headers_file(errors: list[str]) -> None:
     headers_file = ROOT / "_headers"
     if not headers_file.is_file():
-        errors.append("Falta el archivo '_headers' para Cloudflare Pages.")
+        errors.append("Falta el archivo '_headers' para Cloudflare Workers.")
         return
 
     content = headers_file.read_text(encoding="utf-8")

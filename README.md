@@ -3,7 +3,7 @@
 [![CI & Security Audit](https://github.com/Izote-OS/izote-web/actions/workflows/ci.yml/badge.svg)](https://github.com/Izote-OS/izote-web/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/Izote-OS/izote-web/actions/workflows/codeql.yml/badge.svg)](https://github.com/Izote-OS/izote-web/actions/workflows/codeql.yml)
 [![Licencia: MIT](https://img.shields.io/badge/Licencia-MIT-2D6A4F.svg)](./LICENSE)
-[![Despliegue: Cloudflare Pages](https://img.shields.io/badge/Despliegue-Cloudflare%20Pages-F38020.svg)](https://izoteos.org)
+[![Despliegue: Cloudflare Workers](https://img.shields.io/badge/Despliegue-Cloudflare%20Workers-F38020.svg)](https://izoteos.org)
 
 Código fuente del sitio web oficial de **Izote OS** — [izoteos.org](https://izoteos.org).
 
@@ -17,7 +17,7 @@ Este repositorio está diseñado como un **sitio estático sin dependencias de e
 
 - **Sin scripts externos no fijados**: los estilos y el JavaScript viven localmente en `assets/`, evitando riesgos de cadena de suministro (*supply chain*) y eliminando el uso de CDNs de compilación en tiempo de ejecución.
 - **Content Security Policy (CSP) estricta**: no existe código `<script>` inline ni manejadores `on*=` en HTML. Toda interacción se vincula mediante `addEventListener` y manipulación segura del DOM (`textContent`, sin `innerHTML`).
-- **Cabeceras de seguridad listas para producción**: configuradas de forma nativa para Cloudflare Pages mediante [`_headers`](./_headers).
+- **Cabeceras de seguridad listas para producción**: configuradas de forma nativa para Cloudflare Workers mediante [`_headers`](./_headers).
 - **Accesibilidad y SEO**: navegación por teclado, enlace *skip-to-content*, soporte para `prefers-reduced-motion`, metadatos Open Graph, `robots.txt`, `sitemap.xml`, `site.webmanifest` y página personalizada [`404.html`](./404.html).
 
 ## Estructura del repositorio
@@ -38,7 +38,7 @@ izote-web/
 │   └── js/main.js              # Interactividad desacoplada y segura
 ├── scripts/
 │   └── security-check.py       # Verificador automatizado de higiene HTML/JS/CSP
-├── _headers                    # Cabeceras HTTP de seguridad para Cloudflare Pages
+├── _headers                    # Cabeceras HTTP de seguridad para Cloudflare Workers
 ├── 404.html                    # Página personalizada de error 404
 ├── index.html                  # Landing page principal
 ├── robots.txt                  # Directivas para rastreadores web
@@ -70,19 +70,20 @@ python3 scripts/security-check.py
 
 Este script valida que no existan scripts externos, código inline, usos inseguros de `innerHTML`, enlaces `target="_blank"` sin `noopener noreferrer`, ni omisiones en `_headers` o `.well-known/security.txt`.
 
-## Despliegue en Cloudflare Pages
+## Despliegue en Cloudflare Workers
 
-Configuración recomendada en el panel de **Cloudflare Pages**:
+Configuración en el panel de **Cloudflare Workers (Static Assets / Workers Builds)**:
 
 | Parámetro | Valor |
 | --- | --- |
 | Repositorio | `Izote-OS/izote-web` |
 | Rama de producción | `main` |
 | Comando de compilación (*Build command*) | *(vacío)* |
-| Directorio de salida (*Build output directory*) | `/` |
+| Comando de despliegue (*Deploy command*) | `npx wrangler deploy` |
+| Directorio raíz (*Root directory*) | `/` |
 | Dominio personalizado | `izoteos.org` |
 
-Cloudflare Pages aplica automáticamente las reglas definidas en [`_headers`](./_headers) y sirve [`404.html`](./404.html) ante rutas inexistentes.
+Cloudflare Workers aplica automáticamente las reglas definidas en [`_headers`](./_headers) y sirve [`404.html`](./404.html) ante rutas inexistentes.
 
 ## Seguridad
 
@@ -99,7 +100,7 @@ Cloudflare Pages aplica automáticamente las reglas definidas en [`_headers`](./
 | --- | --- |
 | [`izote-iso`](https://github.com/Izote-OS/izote-iso) | Scripts reproducibles de `live-build` y pipelines CI/CD para construir la imagen ISO. |
 | [`izote-desktop`](https://github.com/Izote-OS/izote-desktop) | Metapaquete `.deb` con ajustes de GNOME, identidad visual e *Izote Welcome*. |
-| [`izote-web`](https://github.com/Izote-OS/izote-web) | Sitio web oficial desplegado en Cloudflare Pages (`izoteos.org`). |
+| [`izote-web`](https://github.com/Izote-OS/izote-web) | Sitio web oficial desplegado en Cloudflare Workers (`izoteos.org`). |
 | [`izote-ops`](https://github.com/Izote-OS/izote-ops) | Automatización diaria de boletines de seguridad Ubuntu (USN) y changelogs. |
 
 ## Contribuir
