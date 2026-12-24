@@ -26,6 +26,14 @@ tmp/
 *.p12
 *.pfx
 
+# Notas privadas, bitácoras y archivos locales de seguimiento (nunca subir)
+*SEGUIMIENTO*.md
+*.local.md
+*.private.md
+notes/
+scratch/
+.gemini/
+
 # Dependencias o builds locales accidentales
 node_modules/
 dist/
